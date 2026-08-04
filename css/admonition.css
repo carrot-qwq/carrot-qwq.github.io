@@ -1,424 +1,239 @@
 :root {
-  /* 基础样式变量 */
+  /* 全局基础变量 */
   --admonition-bg: transparent;
-  --admonition-title-bg: rgba(0, 0, 0, 0.03);
-  --admonition-title-hover-bg: rgba(0, 0, 0, 0.06);
   --admonition-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-  --admonition-margin: 0.6rem 1rem;
+  --admonition-margin: 0.8rem 1rem;
   --admonition-border-width: 1.5px;
   --admonition-border-radius: 0.4rem;
 
-  /* 类型颜色 - 浅色模式 */
+  /* 浅色主题配色 */
   --color-remark: #448aff;
-  --color-remark-bg: #448aff1a;
+  --color-remark-bg: rgba(68, 138, 255, 0.1);
 
   --color-info: #00b8d4;
   --color-info-bg: rgba(0, 184, 212, 0.1);
 
   --color-warning: #ff6d00;
-  --color-warning-bg: #ff6d001a;
+  --color-warning-bg: rgba(255, 109, 0, 0.1);
 
   --color-error: #ff5252;
   --color-error-bg: rgba(255, 82, 82, 0.1);
 
   --color-tip: #f9a825;
-  --color-tip-bg: #f9a8251a;
+  --color-tip-bg: rgba(249, 168, 37, 0.1);
 
   --color-success: #2ecc71;
-  --color-success-bg: #2ecc711a;
+  --color-success-bg: rgba(46, 204, 113, 0.1);
 
   --color-question: #8bc34a;
-  --color-question-bg: #8bc34a1a;
+  --color-question-bg: rgba(139, 195, 74, 0.1);
 
   --color-example: #7c4dff;
-  --color-example-bg: #7c4dff1a;
+  --color-example-bg: rgba(124, 77, 255, 0.1);
 
   --color-quote: #9e9e9e;
-  --color-quote-bg: #9e9e9e1a;
+  --color-quote-bg: rgba(158, 158, 158, 0.1);
 
   --color-code: #5c6bc0;
-  --color-code-bg: #5c6bc01a;
+  --color-code-bg: rgba(92, 107, 192, 0.1);
 }
 
-/* 深色模式变量 */
+/* 深色主题配色 */
 [data-user-color-scheme="dark"] {
   --admonition-bg: transparent;
-  --admonition-title-bg: rgba(255, 255, 255, 0.05);
-  --admonition-title-hover-bg: rgba(255, 255, 255, 0.08);
   --admonition-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 
   --color-remark: #82b1ff;
-  --color-remark-bg: #82b1ff1a;
+  --color-remark-bg: rgba(130, 177, 255, 0.1);
 
   --color-info: #4dd0e1;
-  --color-info-bg: #4dd0e11a;
+  --color-info-bg: rgba(77, 208, 225, 0.1);
 
   --color-warning: #ff8f00;
-  --color-warning-bg: #ff8f001a;
+  --color-warning-bg: rgba(255, 143, 0, 0.1);
 
   --color-error: #ef5350;
-  --color-error-bg: #ef53501a;
+  --color-error-bg: rgba(239, 83, 80, 0.1);
 
   --color-tip: #ffd54f;
-  --color-tip-bg: #ffd54f1a;
+  --color-tip-bg: rgba(255, 213, 79, 0.1);
 
   --color-success: #69f0ae;
-  --color-success-bg: #69f0ae1a;
+  --color-success-bg: rgba(105, 240, 174, 0.1);
 
   --color-question: #c6ff00;
-  --color-question-bg: #c6ff001a;
+  --color-question-bg: rgba(198, 255, 0, 0.1);
 
   --color-example: #b388ff;
-  --color-example-bg: #b388ff1a;
+  --color-example-bg: rgba(179, 136, 255, 0.1);
 
   --color-quote: #bdbdbd;
-  --color-quote-bg: #bdbdbd1a;
+  --color-quote-bg: rgba(189, 189, 189, 0.1);
 
   --color-code: #8fa1ff;
-  --color-code-bg: #8fa1ff1a;
+  --color-code-bg: rgba(143, 161, 255, 0.1);
 }
 
-/* ==================== 基础样式 ==================== */
-.admonition {
-  margin: 1em 0;
-  padding: 0;
-  border: var(--admonition-border-width) solid;
-  border-radius: var(--admonition-border-radius);
-  background-color: var(--admonition-bg);
-  box-shadow: var(--admonition-shadow);
-  overflow: hidden;
-  page-break-inside: avoid;
-}
-
-.admonition-title {
-  display: flex;
-  align-items: center;
-  height: 2.05rem;
-  font-weight: 600;
-  padding: 0 1rem 0 0.75rem;
-  color: var(--post-text-color) !important;
-  background-color: var(--admonition-title-bg);
-  border-top-left-radius: var(--admonition-border-radius);
-  border-top-right-radius: var(--admonition-border-radius);
-  margin: 0 !important;
-}
-
-/* 内容区域 */
-.admonition>.admonition-content {
-  margin: var(--admonition-margin);
-}
-
-.admonition>*:not(.admonition-title):not(.admonition-collapsible):not(.admonition-content) {
-  margin: var(--admonition-margin);
-}
-
-/* ==================== 折叠功能 ==================== */
-.admonition-collapsible-wrapper {
-  padding: 0;
-  overflow: visible;
-}
-
-.admonition>.admonition-collapsible {
-  margin: 0 !important;
-  width: 100%;
-}
-
-.admonition-collapsible>summary.admonition-title {
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-  position: relative;
-  transition: background-color 0.2s ease;
-  padding-right: 2.5rem;
-}
-
-.admonition-collapsible>summary::-webkit-details-marker,
-.admonition-collapsible>summary::marker {
-  display: none;
-}
-
-.admonition-collapsible>summary.admonition-title:hover {
-  background-color: var(--admonition-title-hover-bg);
-}
-
-.admonition-chevron,
-.admonition-icon {
-  transition: transform 0.25s ease;
-  top: 0.625rem;
-}
-
-.admonition-title-text {
-  margin-left: 0.5rem;
-}
-
-.admonition-collapsible .admonition-icon {
-  position: absolute;
-}
-
-.admonition-collapsible .admonition-title-text {
-  position: absolute;
-  top: 0.2rem;
-  left: 2.25rem;
-  margin-left: 0;
-}
-
-.admonition-chevron {
-  font-size: 0.8rem;
-  position: absolute;
-  right: 0.625rem;
-}
-
-.admonition-icon {
-  font-size: 0.9rem;
-  left: 0.75rem;
-}
-
-.admonition-collapsible[open]>summary .admonition-chevron {
-  transform: rotate(90deg);
-}
-
-/* 折叠内容 */
-.admonition-collapsible .admonition-content {
-  margin: var(--admonition-margin);
-  animation: slideDown 0.25s ease-out;
-}
-
-/* 嵌套块 */
-.admonition-collapsible .admonition-content>.admonition {
-  margin: 0.6rem 0;
-}
-
-.admonition-collapsible .admonition-content>.admonition:first-child {
-  margin-top: 0;
-}
-
-.admonition-collapsible .admonition-content>.admonition:last-child {
-  margin-bottom: 0;
-}
-
-.admonition-collapsible .admonition-content>*:not(.admonition):first-child {
-  margin-top: 0 !important;
-}
-
-.admonition-collapsible .admonition-content>*:not(.admonition):last-child {
-  margin-bottom: 0 !important;
-}
-
-.admonition-collapsible .admonition-content>.admonition>.admonition-content {
-  margin: var(--admonition-margin);
-  padding: 0;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ==================== 类型颜色（使用变量） ==================== */
-
-/* remark */
+/* 类型局部变量映射 */
 .admonition.remark {
-  border-color: var(--color-remark);
+  --adm-color: var(--color-remark);
+  --adm-bg: var(--color-remark-bg);
 }
 
-.admonition.remark>.admonition-title,
-.admonition.remark>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-remark-bg);
-  color: var(--color-remark-text);
-}
-
-.admonition.remark .admonition-chevron,
-.admonition.remark .admonition-icon {
-  color: var(--color-remark);
-}
-
-/* Info / Todo */
 .admonition.info,
 .admonition.todo {
-  border-color: var(--color-info);
+  --adm-color: var(--color-info);
+  --adm-bg: var(--color-info-bg);
 }
 
-.admonition.info>.admonition-title,
-.admonition.todo>.admonition-title,
-.admonition.info>.admonition-collapsible>summary.admonition-title,
-.admonition.todo>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-info-bg);
-  color: var(--color-info-text);
-}
-
-.admonition.info .admonition-chevron,
-.admonition.info .admonition-icon,
-.admonition.todo .admonition-chevron,
-.admonition.todo .admonition-icon {
-  color: var(--color-info);
-}
-
-/* Warning / Attention / Caution */
 .admonition.warning,
 .admonition.attention,
 .admonition.caution {
-  border-color: var(--color-warning);
+  --adm-color: var(--color-warning);
+  --adm-bg: var(--color-warning-bg);
 }
 
-.admonition.warning>.admonition-title,
-.admonition.attention>.admonition-title,
-.admonition.caution>.admonition-title,
-.admonition.warning>.admonition-collapsible>summary.admonition-title,
-.admonition.attention>.admonition-collapsible>summary.admonition-title,
-.admonition.caution>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-warning-bg);
-  color: var(--color-warning-text);
-}
-
-.admonition.warning .admonition-chevron,
-.admonition.warning .admonition-icon,
-.admonition.attention .admonition-chevron,
-.admonition.attention .admonition-icon,
-.admonition.caution .admonition-chevron,
-.admonition.caution .admonition-icon {
-  color: var(--color-warning);
-}
-
-/* Error / Failure / Fail / Danger / Bug / Missing */
 .admonition.failure,
 .admonition.missing,
 .admonition.fail,
 .admonition.error,
 .admonition.danger,
 .admonition.bug {
-  border-color: var(--color-error);
+  --adm-color: var(--color-error);
+  --adm-bg: var(--color-error-bg);
 }
 
-.admonition.failure>.admonition-title,
-.admonition.missing>.admonition-title,
-.admonition.fail>.admonition-title,
-.admonition.error>.admonition-title,
-.admonition.danger>.admonition-title,
-.admonition.bug>.admonition-title,
-.admonition.failure>.admonition-collapsible>summary.admonition-title,
-.admonition.missing>.admonition-collapsible>summary.admonition-title,
-.admonition.fail>.admonition-collapsible>summary.admonition-title,
-.admonition.error>.admonition-collapsible>summary.admonition-title,
-.admonition.danger>.admonition-collapsible>summary.admonition-title,
-.admonition.bug>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-error-bg);
-  color: var(--color-error-text);
-}
-
-.admonition.failure .admonition-chevron,
-.admonition.failure .admonition-icon,
-.admonition.missing .admonition-chevron,
-.admonition.missing .admonition-icon,
-.admonition.fail .admonition-chevron,
-.admonition.fail .admonition-icon,
-.admonition.error .admonition-chevron,
-.admonition.error .admonition-icon,
-.admonition.danger .admonition-chevron,
-.admonition.danger .admonition-icon,
-.admonition.bug .admonition-chevron,
-.admonition.bug .admonition-icon {
-  color: var(--color-error);
-}
-
-/* Tip */
 .admonition.tip {
-  border-color: var(--color-tip);
+  --adm-color: var(--color-tip);
+  --adm-bg: var(--color-tip-bg);
 }
 
-.admonition.tip>.admonition-title,
-.admonition.tip>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-tip-bg);
-  color: var(--color-tip-text);
-}
-
-.admonition.tip .admonition-chevron,
-.admonition.tip .admonition-icon {
-  color: var(--color-tip);
-}
-
-/* Success */
 .admonition.success {
-  border-color: var(--color-success);
+  --adm-color: var(--color-success);
+  --adm-bg: var(--color-success-bg);
 }
 
-.admonition.success>.admonition-title,
-.admonition.success>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-success-bg);
-  color: var(--color-success-text);
-}
-
-.admonition.success .admonition-chevron,
-.admonition.success .admonition-icon {
-  color: var(--color-success);
-}
-
-/* Question */
 .admonition.question {
-  border-color: var(--color-question);
+  --adm-color: var(--color-question);
+  --adm-bg: var(--color-question-bg);
 }
 
-.admonition.question>.admonition-title,
-.admonition.question>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-question-bg);
-  color: var(--color-question-text);
-}
-
-.admonition.question .admonition-chevron,
-.admonition.question .admonition-icon {
-  color: var(--color-question);
-}
-
-/* Example */
 .admonition.example {
-  border-color: var(--color-example);
+  --adm-color: var(--color-example);
+  --adm-bg: var(--color-example-bg);
 }
 
-.admonition.example>.admonition-title,
-.admonition.example>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-example-bg);
-  color: var(--color-example-text);
-}
-
-.admonition.example .admonition-chevron,
-.admonition.example .admonition-icon {
-  color: var(--color-example);
-}
-
-/* Quote */
 .admonition.quote {
-  border-color: var(--color-quote);
+  --adm-color: var(--color-quote);
+  --adm-bg: var(--color-quote-bg);
 }
 
-.admonition.quote>.admonition-title,
-.admonition.quote>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-quote-bg);
-  color: var(--color-quote-text);
-}
-
-.admonition.quote .admonition-chevron,
-.admonition.quote .admonition-icon {
-  color: var(--color-quote);
-}
-
-/* Code */
 .admonition.code {
-  border-color: var(--color-code);
+  --adm-color: var(--color-code);
+  --adm-bg: var(--color-code-bg);
 }
 
-.admonition.code>.admonition-title,
-.admonition.code>.admonition-collapsible>summary.admonition-title {
-  background-color: var(--color-code-bg);
-  color: var(--color-code-text);
+/* 基础容器 */
+.admonition {
+  margin: 1.5em 0;
+  padding: 0;
+  border: var(--admonition-border-width) solid var(--adm-color);
+  border-radius: var(--admonition-border-radius);
+  background-color: var(--admonition-bg);
+  box-shadow: var(--admonition-shadow);
+  overflow: hidden;
+  break-inside: avoid;
 }
 
-.admonition.code .admonition-chevron,
-.admonition.code .admonition-icon {
-  color: var(--color-code);
+/* 消除 details 默认边距 */
+.admonition details {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 清除浏览器默认原生三角 Marker */
+.admonition summary {
+  margin: 0 !important;
+  outline: none;
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+.admonition summary::-webkit-details-marker,
+.admonition summary::marker {
+  display: none !important;
+  content: "" !important;
+}
+
+/* 统一标题栏 */
+.admonition-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.45rem 2.3rem 0.45rem 0.8rem;
+  box-sizing: border-box;
+  font-weight: 600;
+  line-height: 1.4;
+  background-color: var(--adm-bg);
+  color: var(--post-text-color) !important;
+  border-top-left-radius: var(--admonition-border-radius);
+  border-top-right-radius: var(--admonition-border-radius);
+  margin: 0 !important;
+}
+
+/* 消除标题栏内可能被主题解析注入的 p 标签外边距 */
+.admonition-title p,
+.admonition-title>p {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-block;
+}
+
+/* 标题栏图标与文本 */
+.admonition-icon {
+  margin-right: 0.55rem;
+  font-size: 0.95rem;
+  color: var(--adm-color);
+  flex-shrink: 0;
+}
+
+.admonition-title-text {
+  display: inline-block;
+}
+
+/* Chevron 箭头定位 */
+.admonition-chevron {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--adm-color);
+  transition: transform 0.2s ease !important;
+}
+
+/* 展开状态旋转 90 度 (使用 > 避免穿透污染嵌套块) */
+.admonition details[open]>summary .admonition-chevron {
+  transform: rotate(90deg) !important;
+}
+
+/* 内容区域 */
+.admonition-content {
+  margin: var(--admonition-margin);
+}
+
+/* 嵌套块边距微调 */
+.admonition-content>.admonition {
+  margin: 0.6rem 0;
+}
+
+.admonition-content>*:first-child {
+  margin-top: 0 !important;
+}
+
+.admonition-content>*:last-child {
+  margin-bottom: 0 !important;
 }
