@@ -8,34 +8,34 @@
 
   /* 浅色主题配色 */
   --color-remark: #448aff;
-  --color-remark-bg: rgba(68, 138, 255, 0.1);
+  --color-remark-bg: #448aff15;
 
   --color-info: #00b8d4;
-  --color-info-bg: rgba(0, 184, 212, 0.1);
+  --color-info-bg: #00b8d415;
 
   --color-warning: #ff6d00;
-  --color-warning-bg: rgba(255, 109, 0, 0.1);
+  --color-warning-bg: #ff6d0015;
 
   --color-error: #ff5252;
-  --color-error-bg: rgba(255, 82, 82, 0.1);
+  --color-error-bg: #ff525215;
 
   --color-tip: #f9a825;
-  --color-tip-bg: rgba(249, 168, 37, 0.1);
+  --color-tip-bg: #f9a82515;
 
   --color-success: #2ecc71;
-  --color-success-bg: rgba(46, 204, 113, 0.1);
+  --color-success-bg: #2ecc7115;
 
   --color-question: #8bc34a;
-  --color-question-bg: rgba(139, 195, 74, 0.1);
+  --color-question-bg: #8bc34a15;
 
   --color-example: #7c4dff;
-  --color-example-bg: rgba(124, 77, 255, 0.1);
+  --color-example-bg: #7c4dff15;
 
   --color-quote: #9e9e9e;
-  --color-quote-bg: rgba(158, 158, 158, 0.1);
+  --color-quote-bg: #9e9e9e15;
 
-  --color-code: #5c6bc0;
-  --color-code-bg: rgba(92, 107, 192, 0.1);
+  --color-code: #f085ca;
+  --color-code-bg: #f085ca15;
 }
 
 /* 深色主题配色 */
@@ -44,34 +44,34 @@
   --admonition-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 
   --color-remark: #82b1ff;
-  --color-remark-bg: rgba(130, 177, 255, 0.1);
+  --color-remark-bg: #82b1ff15;
 
   --color-info: #4dd0e1;
-  --color-info-bg: rgba(77, 208, 225, 0.1);
+  --color-info-bg: #4dd0e115;
 
   --color-warning: #ff8f00;
-  --color-warning-bg: rgba(255, 143, 0, 0.1);
+  --color-warning-bg: #ff8f0015;
 
   --color-error: #ef5350;
-  --color-error-bg: rgba(239, 83, 80, 0.1);
+  --color-error-bg: #ef535015;
 
   --color-tip: #ffd54f;
-  --color-tip-bg: rgba(255, 213, 79, 0.1);
+  --color-tip-bg: #ffd54f15;
 
   --color-success: #69f0ae;
-  --color-success-bg: rgba(105, 240, 174, 0.1);
+  --color-success-bg: #69f0ae15;
 
   --color-question: #c6ff00;
-  --color-question-bg: rgba(198, 255, 0, 0.1);
+  --color-question-bg: #c6ff0015;
 
   --color-example: #b388ff;
-  --color-example-bg: rgba(179, 136, 255, 0.1);
+  --color-example-bg: #b388ff15;
 
   --color-quote: #bdbdbd;
-  --color-quote-bg: rgba(189, 189, 189, 0.1);
+  --color-quote-bg: #bdbdbd15;
 
-  --color-code: #8fa1ff;
-  --color-code-bg: rgba(143, 161, 255, 0.1);
+  --color-code: #f8bbd0;
+  --color-code-bg: #f8bbd015;
 }
 
 /* 类型局部变量映射 */
@@ -227,7 +227,7 @@
 
 /* 嵌套块边距微调 */
 .admonition-content>.admonition {
-  margin: 0.6rem 0;
+  margin: 0.8rem 0;
 }
 
 .admonition-content>*:first-child {
